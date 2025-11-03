@@ -1,0 +1,10 @@
+---
+- name: Remove bash history from home and root
+  hosts: receivers
+  become: yes
+  become_user: root
+
+  tasks:
+    - name: Remove .bash_history from /home and /root
+      shell: |
+        find /home /root -name '.bash_history' -delete
